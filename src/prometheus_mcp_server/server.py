@@ -149,7 +149,7 @@ def make_prometheus_request(endpoint, params=None):
         logger.error("Prometheus configuration missing", error="PROMETHEUS_URL not set")
         raise ValueError("Prometheus configuration is missing. Please set PROMETHEUS_URL environment variable.")
 
-    url = f"{config.url.rstrip('/')}/api/v1/{endpoint}"
+    url = f"{config.url.rstrip('/')}/{endpoint}"
     auth = get_prometheus_auth()
     headers = {}
 
