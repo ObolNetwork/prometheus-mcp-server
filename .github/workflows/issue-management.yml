@@ -33,7 +33,7 @@ jobs:
     
     steps:
       - name: Enhanced Auto-Triage
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const issue = context.payload.issue;
@@ -120,7 +120,7 @@ jobs:
     
     steps:
       - name: Smart Assignment Logic
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const issue = context.payload.issue;
@@ -200,7 +200,7 @@ jobs:
     
     steps:
       - name: Issue Health Check
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const { data: issues } = await github.rest.issues.listForRepo({
@@ -309,7 +309,7 @@ jobs:
     
     steps:
       - name: Comment-Based Actions
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const comment = context.payload.comment;
@@ -379,7 +379,7 @@ jobs:
     
     steps:
       - name: Detect Potential Duplicates
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const newIssue = context.payload.issue;
